@@ -1,0 +1,6 @@
+# Tickers that always get a line in the daily brief, even on a quiet day.
+# Use Yahoo Finance symbols (e.g. NVDA, TSM, BP.L, 7203.T, BBCA.JK).
+tickers:
+  - NVDA
+  - TSM
+  - AAPL

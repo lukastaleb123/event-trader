@@ -1,0 +1,27 @@
+# Headline feeds scanned every run. Add or remove freely.
+rss:
+  - {name: FT, url: "https://www.ft.com/rss/home"}
+  - {name: FT World, url: "https://www.ft.com/world?format=rss"}
+  - {name: FT Companies, url: "https://www.ft.com/companies?format=rss"}
+  - {name: The Economist - Finance, url: "https://www.economist.com/finance-and-economics/rss.xml"}
+  - {name: The Economist - Business, url: "https://www.economist.com/business/rss.xml"}
+  - {name: The Economist - International, url: "https://www.economist.com/international/rss.xml"}
+  - {name: BBC Business, url: "https://feeds.bbci.co.uk/news/business/rss.xml"}
+  - {name: BBC World, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
+  - {name: CNBC Top News, url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114"}
+  - {name: MarketWatch, url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"}
+  - {name: Al Jazeera, url: "https://www.aljazeera.com/xml/rss/all.xml"}
+  - {name: Nikkei Asia, url: "https://asia.nikkei.com/rss/feed/nar"}
+
+# GDELT: global news event index, refreshed every 15 minutes.
+gdelt:
+  enabled: true
+  query: >-
+    (flood OR earthquake OR typhoon OR hurricane OR wildfire OR drought OR explosion
+    OR strike OR walkout OR sanctions OR tariff OR "export ban" OR embargo OR coup
+    OR blockade OR outage OR cyberattack OR recall OR resigns OR ousted OR reinstated
+    OR bankruptcy OR "plant fire" OR "port closure" OR shutdown) sourcelang:english
+
+# Gmail: FT / Economist newsletters and alerts you subscribe to (full text, via your own inbox).
+gmail:
+  senders: ["ft.com", "economist.com"]
