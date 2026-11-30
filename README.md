@@ -10,7 +10,7 @@ checks whether the price has already moved, and writes it up for you. **Research
 |---|---|---|---|
 | Collect | hourly | FT + Economist headlines (RSS), BBC, CNBC, MarketWatch, Al Jazeera, Nikkei Asia, GDELT (global news index), GDACS (disasters), USGS (earthquakes), your FT/Economist newsletters from Gmail | none |
 | Triage | hourly | Scores every new headline 0-10 for "could this move specific stocks?" and clusters duplicates into events | Haiku 5.5 (cheap) |
-| Exposure | hourly, events scoring ≥ 6 | Maps 1st/2nd/3rd-order exposed companies, mechanism, materiality, IBKR-tradable instrument; adds 1d/5d price moves | Opus 5.5 |
+| Exposure | hourly, events scoring ≥ 6 (max 3 per run) | Maps 1st/2nd/3rd-order exposed companies, mechanism, materiality, IBKR-tradable instrument; adds 1d/5d price moves | Opus 5.5 |
 | Alert | immediately, events scoring ≥ 9 | Emails you the exposure map | none |
 | Brief | 07:00 UTC daily | Overview, cross-company themes, per-ticker long/short/watch calls, and a risk-budgeted package | Opus 5.5 |
 
@@ -40,8 +40,9 @@ Test: **Actions → agent → Run workflow** with `sources` (free, checks feeds)
 
 ## Cost (rough)
 
-Triage: a few hundred headlines/hour on Haiku is cents per day. Exposure: ~2-6 Opus analyses/hour at most (capped), plus one brief a day.
-Expect roughly $1-3/day at default settings; lower `MAX_ANALYSES_PER_RUN` or raise `TRIAGE_THRESHOLD` to cut it.
+Triage: a few hundred headlines/hour on Haiku costs cents per day. Exposure: about $0.18 per Opus analysis, at most 3 per run,
+plus about $0.50 for the daily brief. Expect roughly $3-8/day on a busy news day; the hard ceiling at defaults is about $13/day.
+Lower `MAX_ANALYSES_PER_RUN` or raise `TRIAGE_THRESHOLD` to cut it, and set a monthly spend limit in the Anthropic console.
 GitHub Actions: hourly runs use ~1,000-1,500 of the 2,000 free private-repo minutes a month.
 
 ## Run locally

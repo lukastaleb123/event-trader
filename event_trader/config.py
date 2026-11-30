@@ -19,7 +19,7 @@ TRIAGE_THRESHOLD = int(os.environ.get("TRIAGE_THRESHOLD", "6"))
 # Events scored at or above this trigger an immediate alert email.
 ALERT_THRESHOLD = int(os.environ.get("ALERT_THRESHOLD", "9"))
 # Hard cap on exposure analyses per run, to bound cost.
-MAX_ANALYSES_PER_RUN = int(os.environ.get("MAX_ANALYSES_PER_RUN", "6"))
+MAX_ANALYSES_PER_RUN = int(os.environ.get("MAX_ANALYSES_PER_RUN", "3"))
 
 GMAIL_ADDRESS = os.environ.get("GMAIL_ADDRESS", "")
 GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "")
